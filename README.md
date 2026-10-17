@@ -1,16 +1,48 @@
-# React + Vite
+# Esprit Events — gestion d'événements (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web de gestion d'événements : consultation de la liste, détail d'un événement, ajout, modification.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + Vite
+- React Router (routes : liste, détail, ajout, modification, page 404)
+- Axios pour les appels API
+- Bootstrap 5 pour l'interface
+- json-server comme API de test (`db.json`)
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Liste des événements avec carte (nom, description, prix, places, participants, « like »)
+- Page de détail d'un événement (`/event/:id`)
+- Ajout (`/add`) et modification (`/update/:id`) avec validation du formulaire
+- Page 404
 
-## Expanding the ESLint configuration
+## Lancer le projet
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+
+# 1. API de test (port 3001)
+npx json-server --watch db.json --port 3001
+
+# 2. Application
+npm run dev
+```
+
+L'application attend l'API sur `http://localhost:3001/events` (voir `src/service/api.js`).
+
+## Structure
+
+```
+src/
+├── Components/   # Events, EventCard, EventDetails, AddEvent, UpdateEvent, NavigationBar...
+├── service/      # appels API (api.js)
+├── router.jsx    # définition des routes
+└── main.jsx
+```
+
+## Pistes d'amélioration
+
+- Ajouter des captures d'écran dans ce README
+- Tests (Vitest + React Testing Library)
+- Déploiement (Vercel / Netlify)
